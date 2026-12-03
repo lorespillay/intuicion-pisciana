@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c50">
+  <meta name="description" content="Una pausa para escuchar tu intuición y elegir una carta para tu semana.">
+  <title>Intuición Pisciana — Elige tu carta</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#inicio" aria-label="Intuición Pisciana, inicio">
+        <span class="wordmark-symbol" aria-hidden="true">✳</span>
+        <span>INTUICIÓN <span class="wordmark-accent">PISCIANA</span></span>
+      </a>
+      <span class="header-note">UN ESPACIO PARA TI</span>
+    </header>
+
+    <main id="main-content">
+      <section class="screen welcome-screen is-active" id="inicio" aria-labelledby="welcome-title">
+        <div class="welcome-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+          <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span>
+          <span class="art-star star-three">·</span><span class="art-moon">☾</span>
+          <div class="art-card"><span class="art-card-inner"><span class="art-card-sun">☼</span><span class="art-card-lines"></span><span class="art-card-cup">♜</span><span class="art-card-caption">XVII</span></span></div>
+          <span class="art-caption">una pausa · una señal · un nuevo comienzo</span>
+        </div>
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TU MOMENTO DE CONEXIÓN</p>
+          <h1 id="welcome-title">Intuición<br><em>Pisciana</em></h1>
+          <p class="welcome-tagline">Escucha tu intuición,<br>elige tu carta.</p>
+          <p class="welcome-description">Regálate un instante de calma. Elige la carta que te llame y recibe una guía para acompañar tu semana.</p>
+          <button class="primary-button" id="start-button" type="button">Comenzar <span aria-hidden="true">↗</span></button>
+          <p class="gentle-note"><span aria-hidden="true">✦</span> No hay respuestas correctas: solo la que resuena contigo.</p>
+        </div>
+        <span class="side-decoration" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</span>
+      </section>
+
+      <section class="screen selection-screen" id="seleccion" aria-labelledby="selection-title" hidden>
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> RESPIRA · SIENTE · ELIGE</p>
+          <h2 id="selection-title">¿Qué carta te <em>llama?</em></h2>
+          <p class="section-description">Deja que tu intuición elija. No lo pienses demasiado.</p>
+        </div>
+        <div class="card-row" role="group" aria-label="Elige una carta de tarot">
+          <button class="tarot-card card-back" type="button" data-card="reina" aria-label="Elegir la primera carta" aria-pressed="false">
+            <span class="card-back-frame"><span class="back-corner top-left">✦</span><span class="back-corner top-right">✦</span><span class="back-corner bottom-left">✦</span><span class="back-corner bottom-right">✦</span><span class="back-moon">☾</span><span class="back-orbit"></span><span class="back-diamond"></span><span class="back-stars">·　✧　·<br>✧　✦　✧<br>·　✧　·</span><span class="back-label">INTUICIÓN PISCIANA</span></span>
+          </button>
+          <button class="tarot-card card-back" type="button" data-card="emperatriz" aria-label="Elegir la segunda carta" aria-pressed="false">
+            <span class="card-back-frame"><span class="back-corner top-left">✦</span><span class="back-corner top-right">✦</span><span class="back-corner bottom-left">✦</span><span class="back-corner bottom-right">✦</span><span class="back-moon">☾</span><span class="back-orbit"></span><span class="back-diamond"></span><span class="back-stars">·　✧　·<br>✧　✦　✧<br>·　✧　·</span><span class="back-label">INTUICIÓN PISCIANA</span></span>
+          </button>
+          <button class="tarot-card card-back" type="button" data-card="mundo" aria-label="Elegir la tercera carta" aria-pressed="false">
+            <span class="card-back-frame"><span class="back-corner top-left">✦</span><span class="back-corner top-right">✦</span><span class="back-corner bottom-left">✦</span><span class="back-corner bottom-right">✦</span><span class="back-moon">☾</span><span class="back-orbit"></span><span class="back-diamond"></span><span class="back-stars">·　✧　·<br>✧　✦　✧<br>·　✧　·</span><span class="back-label">INTUICIÓN PISCIANA</span></span>
+          </button>
+        </div>
+        <p class="selection-hint" id="selection-hint"><span aria-hidden="true">✧</span> Tómate tu tiempo. La carta indicada aparecerá al revelarse.</p>
+      </section>
+
+      <section class="screen reveal-screen" id="revelacion" aria-labelledby="reveal-title" hidden aria-live="polite">
+        <div class="reveal-card-wrap" id="reveal-card-wrap"></div>
+        <div class="reveal-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TU CARTA PARA ESTA SEMANA</p>
+          <h2 id="reveal-title"></h2>
+          <p class="card-theme" id="reveal-theme"></p>
+          <div class="gold-rule"><span>✦</span></div>
+          <h3>Su mensaje</h3>
+          <p class="card-meaning" id="reveal-meaning"></p>
+          <div class="reflection-box"><span class="reflection-mark" aria-hidden="true">“</span><div><h3>Una reflexión para ti</h3><p id="reveal-reflection"></p></div></div>
+          <button class="secondary-button" id="restart-button" type="button"><span aria-hidden="true">↺</span> Elegir otra carta</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>HECHO CON INTENCIÓN</span><span class="footer-star" aria-hidden="true">✦</span><span>UNA GUÍA PARA TU CAMINO</span></footer>
+  </div>
+</body>
+</html>
